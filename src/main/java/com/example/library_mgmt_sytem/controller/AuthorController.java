@@ -3,6 +3,7 @@ package com.example.library_mgmt_sytem.controller;
 
 import com.example.library_mgmt_sytem.dto.AuthorDTO;
 import com.example.library_mgmt_sytem.dto.AuthorSaveDTO;
+import com.example.library_mgmt_sytem.dto.AuthorUpdateDTO;
 import com.example.library_mgmt_sytem.entities.Author;
 import com.example.library_mgmt_sytem.services.AuthorService;
 import lombok.AllArgsConstructor;
@@ -34,7 +35,22 @@ public class AuthorController {
 
        List authors = authorService.getAuthors();
 
-        return "Added Successfully";
+        return authors;
+
+    }
+
+
+    @PutMapping("/updateauthor")
+    public String updateAuthor(@RequestBody AuthorUpdateDTO authorUpdateDTO) {
+
+        return authorService.update(authorUpdateDTO);
+
+    }
+
+    @DeleteMapping("/delete-author")
+    public void deleteAuthor(@RequestBody AuthorDTO authorDTO) {
+
+         authorService.deleteAuthor(authorDTO);
 
     }
 
